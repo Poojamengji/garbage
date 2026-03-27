@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "displayName": { "type": "string", "description": "User's full name" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User's role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Garbage reporting complaint",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID" },
+        "userId": { "type": "string", "description": "UID of the user who reported" },
+        "userName": { "type": "string", "description": "Name of the user who reported" },
+        "imageUrl": { "type": "string", "format": "uri", "description": "URL of the uploaded image" },
+        "latitude": { "type": "number", "description": "GPS Latitude" },
+        "longitude": { "type": "number", "description": "GPS Longitude" },
+        "description": { "type": "string", "description": "Optional description" },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Completed"], "description": "Current status" },
+        "assignedTo": { "type": "string", "description": "Team or person assigned" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" },
+        "aiValidation": {
+          "type": "object",
+          "properties": {
+            "isGarbage": { "type": "boolean" },
+            "confidence": { "type": "number" },
+            "reason": { "type": "string" }
+          }
+        }
+      },
+      "required": ["userId", "imageUrl", "latitude", "longitude", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Garbage complaints"
+    }
+  }
+}
